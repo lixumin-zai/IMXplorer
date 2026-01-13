@@ -102,6 +102,7 @@ export const DataProvider = ({ children }) => {
     const [selectedSensor, setSelectedSensor] = useState(null);
     const [showAddForm, setShowAddForm] = useState(false);
     const [viewMode, setViewMode] = useState('grid'); // 'grid', 'table', 'matrix'
+    const [activeModule, setActiveModule] = useState('master-list'); // 'master-list', 'categories', 'versus', 'glossary'
 
     // Save to localStorage whenever sensors change
     useEffect(() => {
@@ -140,6 +141,7 @@ export const DataProvider = ({ children }) => {
             filtered = filtered.filter(sensor =>
                 sensor.model.toLowerCase().includes(searchLower) ||
                 sensor.name.toLowerCase().includes(searchLower) ||
+                sensor.category?.toLowerCase().includes(searchLower) ||
                 sensor.description?.toLowerCase().includes(searchLower)
             );
         }
@@ -202,6 +204,8 @@ export const DataProvider = ({ children }) => {
         setShowAddForm,
         viewMode,
         setViewMode,
+        activeModule,
+        setActiveModule,
         isLoading,
         addSensor,
         updateSensor,

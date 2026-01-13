@@ -6,10 +6,13 @@ import MatrixView from './components/MatrixView'
 import ProductDetail from './components/ProductDetail'
 import DataEntryForm from './components/DataEntryForm'
 import FilterBar from './components/FilterBar'
+import CompareView from './components/CompareView'
+import GlossaryView from './components/GlossaryView'
+import CategoriesView from './components/CategoriesView'
 import { useData } from './context/DataContext'
 
 function App() {
-    const { selectedSensor, showAddForm, viewMode, isLoading } = useData();
+    const { selectedSensor, showAddForm, viewMode, isLoading, activeModule } = useData();
 
     return (
         <div className="min-h-screen bg-app-black">
@@ -18,8 +21,8 @@ function App() {
 
             {/* Main Content */}
             <main className="container mx-auto px-4 py-8">
-                {/* Filter Bar */}
-                <FilterBar />
+                {/* Only show Filter Bar in Master List */}
+                {activeModule === 'master-list' && <FilterBar />}
 
                 {/* Loading State */}
                 {isLoading ? (
@@ -31,10 +34,20 @@ function App() {
                     </div>
                 ) : (
                     <>
-                        {/* View based on mode */}
-                        {viewMode === 'grid' && <ProductGrid />}
-                        {viewMode === 'table' && <TableView />}
-                        {viewMode === 'matrix' && <MatrixView />}
+                        {/* Modules */}
+                        {activeModule === 'master-list' && (
+                            <>
+                                {viewMode === 'grid' && <ProductGrid />}
+                                {viewMode === 'table' && <TableView />}
+                                {viewMode === 'matrix' && <MatrixView />}
+                            </>
+                        )}
+                        
+                        {activeModule === 'categories' && <CategoriesView />}
+                        
+                        {activeModule === 'versus' && <CompareView />}
+                        
+                        {activeModule === 'glossary' && <GlossaryView />}
                     </>
                 )}
             </main>
